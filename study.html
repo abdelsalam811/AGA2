@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Lab · STAT 341 Actuarial Statistics — Qatar University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']},startup:{typeset:false}};</script>
+<style>
+:root{--ink:#13141a;--ink-2:#191b22;--panel:#1d1f28;--panel-2:#23262f;--raise:#2a2d38;--paper:#f1ebdd;--paper-dim:#c7c2b4;--muted:#8c8a82;--gold:#cca35c;--gold-soft:#e3c98e;--maroon:#a6324f;--maroon-deep:#7d2238;--line:rgba(241,235,221,0.10);--line-2:rgba(241,235,221,0.18);--ok:#7fae7a;--warn:#d98f5a;--serif:'Spectral',Georgia,serif;--display:'Fraunces',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{background:var(--ink);color:var(--paper);font-family:var(--serif);font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 520px at 88% -8%,rgba(204,163,92,0.10),transparent 60%),radial-gradient(760px 480px at -6% 102%,rgba(166,50,79,0.12),transparent 62%)}
+a{color:inherit}::selection{background:rgba(204,163,92,0.30)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#34373f;border-radius:6px;border:2px solid var(--ink)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:22px;padding:14px 30px;background:rgba(19,20,26,0.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+.brand .glyph{width:42px;height:42px;border-radius:10px;flex:none;display:grid;place-items:center;background:linear-gradient(150deg,var(--maroon),var(--maroon-deep));border:1px solid rgba(227,201,142,0.35);font-family:var(--display);font-weight:600;font-size:19px;color:var(--gold-soft)}
+.brand .b-txt{display:flex;flex-direction:column;line-height:1.1}
+.brand .b-txt b{font-family:var(--display);font-weight:600;font-size:17px}
+.brand .b-txt span{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--paper-dim);font-size:13.5px;padding:8px 13px;border-radius:8px;transition:.18s}
+.nav a:hover{color:var(--paper);background:var(--panel-2)}
+.nav a.lab{color:var(--ink);background:var(--gold);font-weight:500}
+.nav a.lab:hover{background:var(--gold-soft)}
+.wrap{position:relative;z-index:1;display:grid;grid-template-columns:316px 1fr;max-width:1540px;margin:0 auto;min-height:calc(100vh - 71px)}
+.sidebar{border-right:1px solid var(--line);padding:30px 22px 50px}
+.side-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.side-title{font-family:var(--display);font-size:25px;font-weight:600;line-height:1.12;margin-bottom:6px}
+.side-sub{font-size:13.5px;color:var(--muted);margin-bottom:24px;line-height:1.5}
+.lec-list{display:flex;flex-direction:column;gap:9px}
+.lec{text-align:left;width:100%;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px 15px;display:flex;gap:13px;align-items:flex-start;transition:.18s;color:var(--paper);font-family:var(--serif)}
+.lec:hover{border-color:var(--line-2);transform:translateX(2px)}
+.lec.active{border-color:rgba(204,163,92,0.55);background:linear-gradient(180deg,rgba(204,163,92,0.10),var(--panel));box-shadow:inset 3px 0 0 var(--gold)}
+.lec .num{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:16px;background:var(--raise);border:1px solid var(--line-2);color:var(--gold-soft)}
+.lec.active .num{background:linear-gradient(150deg,var(--maroon),var(--maroon-deep));color:var(--gold-soft)}
+.lec .lc-body{min-width:0}
+.lec .lc-tag{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.lec .lc-name{font-size:15px;font-weight:500;line-height:1.25}
+.lec .lc-meta{font-size:11.5px;color:var(--muted);margin-top:4px;font-family:var(--mono)}
+.side-card{margin-top:24px;padding:16px;border-radius:13px;background:var(--ink-2);border:1px solid var(--line)}
+.side-card h4{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:11px;font-weight:600}
+.side-card .row{display:flex;gap:9px;font-size:12.8px;margin-bottom:7px;color:var(--paper-dim);line-height:1.45}
+.side-card .row b{color:var(--paper);font-weight:500}
+.side-card .row:last-child{margin-bottom:0}
+.side-card .dot{color:var(--gold);flex:none}
+.mini-grade{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.mini-grade span{font-family:var(--mono);font-size:9.5px;background:var(--raise);border:1px solid var(--line);border-radius:6px;padding:3px 7px;color:var(--paper-dim)}
+.mini-grade span b{color:var(--gold-soft)}
+.mobile-pick{display:none}
+.content{padding:34px 42px 64px;min-width:0}
+.lec-head{margin-bottom:6px;animation:rise .5s ease both}
+.lh-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.lh-tag::after{content:"";height:1px;flex:1;background:var(--line)}
+.lec-head h1{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin-bottom:10px}
+.lec-head .lh-sub{font-size:16px;color:var(--paper-dim);max-width:64ch;line-height:1.55}
+.tabs{display:flex;gap:3px;border-bottom:1px solid var(--line);margin:24px 0 26px;flex-wrap:wrap}
+.tab{cursor:pointer;background:none;border:none;color:var(--muted);font-family:var(--serif);font-size:14px;padding:10px 14px;border-bottom:2px solid transparent;transition:.16s;display:flex;align-items:center;gap:7px}
+.tab:hover{color:var(--paper)}
+.tab.active{color:var(--paper);border-bottom-color:var(--gold)}
+.tab.tutor.active{color:var(--gold-soft)}
+.panel{display:none;animation:rise .42s ease both}
+.panel.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sec-h{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:30px 0 14px;display:flex;align-items:center;gap:12px}
+.sec-h::after{content:"";height:1px;flex:1;background:var(--line)}
+/* lesson */
+.lead{font-size:17px;line-height:1.72;max-width:72ch;margin-bottom:6px}
+.lead .drop::first-letter{font-family:var(--display);font-size:3.2em;float:left;line-height:.78;margin:6px 12px 0 0;color:var(--gold);font-weight:600}
+.obj-strip{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.obj-strip span{font-size:12.5px;background:var(--ink-2);border:1px solid var(--line);border-radius:8px;padding:6px 11px;color:var(--paper-dim);display:flex;gap:7px;align-items:center}
+.obj-strip span .ck{color:var(--gold);font-family:var(--mono)}
+.lsec{margin-bottom:4px;max-width:74ch}
+.lsec h3{font-family:var(--display);font-size:20px;font-weight:600;margin:26px 0 9px}
+.lsec h3 .ls-n{color:var(--gold);font-size:14px;margin-right:9px;font-family:var(--mono);font-weight:500}
+.lsec p{font-size:15.5px;line-height:1.72;margin-bottom:11px}
+.lsec p strong{color:var(--gold-soft);font-weight:600}
+.box{border-radius:12px;padding:14px 17px;margin:12px 0 16px;font-size:14.5px;line-height:1.65}
+.box .bx-lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.box.eg{background:rgba(204,163,92,0.09);border:1px solid rgba(204,163,92,0.35)}
+.box.eg .bx-lab{color:var(--gold)}
+.box.pf{background:rgba(217,143,90,0.09);border:1px solid rgba(217,143,90,0.34)}
+.box.pf .bx-lab{color:var(--warn)}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:11px}
+.term{background:var(--ink-2);border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+.term b{font-family:var(--display);font-size:15px;color:var(--gold-soft);font-weight:600}
+.term p{font-size:13.2px;color:var(--paper-dim);margin-top:4px;line-height:1.5}
+.cta-tutor{margin-top:28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,rgba(166,50,79,0.16),rgba(204,163,92,0.10));border:1px solid var(--line-2);border-radius:16px;padding:20px 24px}
+.cta-tutor .ct-ico{font-size:30px;flex:none}
+.cta-tutor .ct-body{flex:1;min-width:200px}
+.cta-tutor .ct-body b{font-family:var(--display);font-size:18px;font-weight:600}
+.cta-tutor .ct-body p{font-size:14px;color:var(--paper-dim);margin-top:3px}
+/* formulas */
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:5px 20px;margin-bottom:13px}
+.frow{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+.frow:last-child{border-bottom:none}
+.frow .fname{font-family:var(--display);font-size:15.5px;font-weight:600;color:var(--gold-soft);line-height:1.25}
+.frow .fname small{display:block;font-family:var(--serif);font-size:12.5px;color:var(--muted);font-weight:400;margin-top:4px}
+.frow .fmath{font-size:15.5px;overflow-x:auto;padding:6px 2px}
+.fnote{font-size:13px;color:var(--muted);font-style:italic;margin:14px 2px 2px;display:flex;gap:9px}
+/* mind map */
+.mm-intro{font-size:15.5px;color:var(--paper-dim);max-width:72ch;margin-bottom:14px}
+.mm-frame{background:var(--ink-2);border:1px solid var(--line);border-radius:15px;padding:8px;overflow:hidden}
+.mindsvg{width:100%;height:auto;display:block}
+.ml-trunk{stroke:rgba(204,163,92,0.55);stroke-width:2.2;fill:none}
+.ml-twig{stroke:rgba(241,235,221,0.20);stroke-width:1.4;fill:none}
+.mn{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:13px;font-family:var(--serif);line-height:1.2;cursor:pointer;transition:.18s;padding:3px 6px}
+.mn.core{background:linear-gradient(150deg,var(--maroon),var(--maroon-deep));color:var(--gold-soft);font-family:var(--display);font-weight:600;font-size:13.5px;border:1.5px solid rgba(227,201,142,0.4);border-radius:16px}
+.mn.branch{background:linear-gradient(160deg,#37322a,#2a2722);color:var(--gold-soft);font-weight:600;font-size:12.5px;border:1.5px solid rgba(204,163,92,0.5)}
+.mn.leaf{background:var(--panel);color:var(--paper-dim);font-size:11px;border:1px solid var(--line-2)}
+.mn:hover{transform:scale(1.07);color:var(--paper);border-color:var(--gold) !important;box-shadow:0 6px 20px -8px rgba(0,0,0,.7)}
+.mm-hint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;font-style:italic}
+/* flashcards */
+.fc-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.fc-prog{flex:1;min-width:140px;height:8px;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.fc-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--maroon),var(--gold));transition:.3s}
+.fc-stat{font-family:var(--mono);font-size:11.5px;color:var(--paper-dim)}
+.deck{perspective:1600px;margin:0 auto;max-width:620px}
+.fcrd{cursor:pointer;height:300px;display:block;width:100%}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.fcrd.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:34px 38px;text-align:center}
+.face.front{background:linear-gradient(165deg,var(--panel-2),var(--panel));border:1px solid var(--line-2)}
+.face.back{background:linear-gradient(165deg,rgba(166,50,79,0.20),var(--ink-2));border:1px solid rgba(204,163,92,0.4);transform:rotateY(180deg)}
+.face .fc-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+.face.front .fc-tag{color:var(--muted)}.face.back .fc-tag{color:var(--gold)}
+.face .fc-text{font-size:18px;line-height:1.5;font-family:var(--display);font-weight:500}
+.face.back .fc-text{font-size:16px;font-family:var(--serif);font-weight:400}
+.face .fc-hint{position:absolute;bottom:14px;font-size:11px;color:var(--muted);font-style:italic}
+.face .fc-ask{position:absolute;bottom:12px;right:16px;font-size:11.5px;color:var(--gold);cursor:pointer;font-style:italic}
+.face .fc-ask:hover{color:var(--gold-soft);text-decoration:underline}
+.fc-controls{display:flex;gap:9px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.fc-rate{display:flex;gap:9px;justify-content:center;margin-top:11px}
+.sb-btn{cursor:pointer;background:var(--raise);border:1px solid var(--line-2);color:var(--paper);font-family:var(--serif);font-size:13.5px;padding:8px 14px;border-radius:9px;transition:.15s;display:flex;align-items:center;gap:7px}
+.sb-btn:hover:not(:disabled){background:#343845;border-color:var(--gold)}
+.sb-btn:disabled{opacity:.35;cursor:not-allowed}
+.sb-btn.gold{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:500}
+.sb-btn.gold:hover{background:var(--gold-soft)}
+.sb-btn.ok{border-color:rgba(127,174,122,0.5);color:var(--ok)}
+.sb-btn.ok:hover{background:rgba(127,174,122,0.14)}
+.sb-btn.again{border-color:rgba(217,143,90,0.5);color:var(--warn)}
+.sb-btn.again:hover{background:rgba(217,143,90,0.14)}
+.fc-done{text-align:center;padding:40px 20px}
+.fc-done .fd-ico{font-size:42px;margin-bottom:10px}
+.fc-done h3{font-family:var(--display);font-size:22px;font-weight:600;margin-bottom:6px}
+.fc-done p{color:var(--paper-dim);font-size:15px;margin-bottom:18px}
+/* slides */
+.slidebox{background:var(--ink-2);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.slide-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--panel)}
+.sb-count{font-family:var(--mono);font-size:12.5px;color:var(--paper-dim);padding:0 4px}
+.sb-count input{width:46px;background:var(--ink);border:1px solid var(--line-2);color:var(--paper);font-family:var(--mono);font-size:12.5px;text-align:center;border-radius:6px;padding:5px 3px}
+.sb-spacer{flex:1}
+.slide-stage{display:grid;place-items:center;padding:24px;min-height:340px}
+.slide-stage canvas{max-width:100%;height:auto;border-radius:6px;box-shadow:0 18px 48px -20px rgba(0,0,0,0.85);border:1px solid var(--line-2)}
+.slide-load{color:var(--muted);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:380px}
+.spinner{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--line-2);border-top-color:var(--gold);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* tutor */
+.tutor-wrap{border:1px solid var(--line-2);border-radius:16px;overflow:hidden;background:var(--ink-2);display:flex;flex-direction:column;height:min(660px,74vh)}
+.tutor-top{display:flex;align-items:center;gap:13px;padding:14px 18px;background:linear-gradient(100deg,rgba(166,50,79,0.22),rgba(204,163,92,0.12));border-bottom:1px solid var(--line-2)}
+.tutor-top .tt-orb{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--gold-soft),var(--maroon));font-size:18px}
+.tutor-top .tt-meta b{font-family:var(--display);font-size:16px;font-weight:600;display:block;line-height:1.2}
+.tutor-top .tt-meta span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim)}
+.tt-live{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ok);display:flex;align-items:center;gap:6px}
+.tt-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.modebar{display:flex;gap:7px;padding:11px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--panel)}
+.modebar .ml{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);align-self:center;margin-right:3px}
+.mode{cursor:pointer;background:var(--raise);border:1px solid var(--line-2);color:var(--paper-dim);font-family:var(--serif);font-size:12.5px;padding:5px 11px;border-radius:20px;transition:.15s}
+.mode:hover{color:var(--paper)}
+.mode.active{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:500}
+.chat{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+.msg{display:flex;gap:11px;max-width:92%;animation:rise .35s ease both}
+.msg .av{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:13px;font-family:var(--display);font-weight:600}
+.msg.bot .av{background:linear-gradient(150deg,var(--maroon),var(--maroon-deep));color:var(--gold-soft)}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg.user .av{background:var(--raise);border:1px solid var(--line-2);color:var(--gold-soft)}
+.bubble{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 16px;font-size:15px;line-height:1.62}
+.msg.user .bubble{background:var(--raise);border-color:var(--line-2);border-top-right-radius:4px}
+.msg.bot .bubble{border-top-left-radius:4px}
+.bubble p{margin:0 0 8px}.bubble p:last-child{margin-bottom:0}
+.bubble strong{color:var(--gold-soft);font-weight:600}
+.bubble ul,.bubble ol{margin:6px 0 9px;padding-left:22px}.bubble li{margin:4px 0}
+.bubble h4{font-family:var(--display);font-size:15px;color:var(--gold-soft);margin:9px 0 5px}
+.bubble code{font-family:var(--mono);font-size:13px;background:var(--ink);padding:1.5px 6px;border-radius:5px;border:1px solid var(--line)}
+.thinking{display:flex;gap:5px;padding:3px 0}
+.thinking span{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:bounce 1.3s infinite ease-in-out}
+.thinking span:nth-child(2){animation-delay:.18s}.thinking span:nth-child(3){animation-delay:.36s}
+@keyframes bounce{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-5px)}}
+.suggest{display:flex;gap:8px;padding:0 20px 14px;flex-wrap:wrap}
+.chip{cursor:pointer;background:var(--panel);border:1px solid var(--line-2);color:var(--paper-dim);font-family:var(--serif);font-size:12.5px;padding:7px 12px;border-radius:9px;transition:.15s;line-height:1.3;text-align:left}
+.chip:hover{color:var(--paper);border-color:var(--gold)}
+.chip .chi{color:var(--gold);margin-right:6px}
+.composer{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line-2);background:var(--panel);align-items:flex-end}
+.composer textarea{flex:1;resize:none;background:var(--ink);border:1px solid var(--line-2);color:var(--paper);font-family:var(--serif);font-size:15px;line-height:1.5;padding:11px 14px;border-radius:11px;max-height:130px;min-height:46px}
+.composer textarea:focus{outline:none;border-color:var(--gold)}
+.composer textarea::placeholder{color:var(--muted)}
+.send{cursor:pointer;flex:none;width:46px;height:46px;border-radius:11px;background:var(--gold);border:none;color:var(--ink);font-size:19px;display:grid;place-items:center;transition:.15s}
+.send:hover:not(:disabled){background:var(--gold-soft)}.send:disabled{opacity:.4;cursor:not-allowed}
+.tutor-foot{font-size:11.5px;color:var(--muted);text-align:center;padding:9px 16px;border-top:1px solid var(--line);background:var(--ink-2)}
+.foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px 42px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.foot a{color:var(--paper-dim);text-decoration:none}.foot a:hover{color:var(--gold)}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}.sidebar{border-right:none;border-bottom:1px solid var(--line);padding:22px 20px 26px}.content{padding:26px 20px 50px}.lec-list{display:none}.mobile-pick{display:block;width:100%}.mobile-pick select{width:100%;background:var(--panel);color:var(--paper);border:1px solid var(--line-2);border-radius:11px;padding:12px 14px;font-family:var(--serif);font-size:15px}.frow{grid-template-columns:1fr;gap:8px}}
+@media(max-width:560px){.topbar{padding:12px 16px;gap:12px}.nav a{padding:7px 9px;font-size:12.5px}.brand .b-txt span{display:none}.face{padding:26px 22px}.fcrd{height:330px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="https://clever-pixie-cab997.netlify.app/"><div class="glyph">&#x3A3;</div><div class="b-txt"><b>STAT 341</b><span>Actuarial Statistics</span></div></a>
+  <nav class="nav">
+    <a href="https://clever-pixie-cab997.netlify.app/">Home</a>
+    <a href="https://clever-pixie-cab997.netlify.app/chapters">Chapters</a>
+    <a href="https://clever-pixie-cab997.netlify.app/schedule">Schedule</a>
+    <a href="https://clever-pixie-cab997.netlify.app/resources">Resources</a>
+    <a class="lab" href="#">Study Lab</a>
+  </nav>
+</div>
+<div class="wrap">
+  <aside class="sidebar">
+    <div class="side-kicker">Adaptive &middot; AI-Enriched</div>
+    <div class="side-title">The Study Lab</div>
+    <div class="side-sub">Pick a lecture &mdash; then learn it your way: detailed lessons, mind maps, flashcards, formulas, slides, and a live AI tutor.</div>
+    <div class="mobile-pick"><select id="mobileSelect" aria-label="Choose a lecture"></select></div>
+    <div class="lec-list" id="lecList"></div>
+    <div class="side-card">
+      <h4>Course at a glance</h4>
+      <div class="row"><span class="dot">&middot;</span><div><b>STAT 341</b> &mdash; Actuarial Statistics I &middot; 3 cr.</div></div>
+      <div class="row"><span class="dot">&middot;</span><div>Dr. Abdel-Salam Gomaa &middot; BCR-B211</div></div>
+      <div class="row"><span class="dot">&middot;</span><div>Sun &middot; Tue &middot; Thu &mdash; 2:00 pm &middot; BCR-I212</div></div>
+      <div class="row"><span class="dot">&middot;</span><div><b>Loss Models</b>, Klugman &middot; Panjer &middot; Willmot, 5th&nbsp;ed.</div></div>
+      <div class="row"><span class="dot">&middot;</span><div>Aligned to SOA <b>Exam FAM</b> &amp; <b>ASTAM</b></div></div>
+      <div class="mini-grade"><span>Midterm <b>30%</b></span><span>Quizzes <b>15%</b></span><span>Project <b>15%</b></span><span>Participation <b>5%</b></span><span>Final <b>35%</b></span></div>
+    </div>
+  </aside>
+  <main class="content" id="content"></main>
+</div>
+<footer class="foot">
+  <div>&copy; 2026 Qatar University &middot; Dr. Abdel-Salam Gomaa &mdash; STAT 341 Study Lab</div>
+  <div><a href="https://clever-pixie-cab997.netlify.app/chapters">Chapters</a> &middot; <a href="https://clever-pixie-cab997.netlify.app/resources">Resources</a> &middot; <a href="https://www.qu.edu.qa">Qatar University &nearr;</a></div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<script>
+/* ===== STAT 341 STUDY LAB ===== */
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+const LECTURES=[
+{id:'l1',num:1,key:'l1',pages:45,tag:'Foundations \u00b7 Chapter 1',title:'Welcome to Actuarial Statistics',
+sub:'What actuarial science is, what an actuary does, and how a model-based mindset turns uncertain future losses into measurable, manageable risk.',
+lead:'Actuarial science is a multidisciplinary field that applies mathematics, statistics, probability, finance and economics to evaluate and manage risk in insurance, pensions, banking and healthcare. This opening lecture frames the entire course: statistics here is not a wall of formulas \u2014 it is a practical discipline for understanding risk, uncertainty, and decision-making.',
+objectives:['Define actuarial science and the actuary\u2019s role','Explain the model-based approach','Describe the actuarial modeling process','Compute empirical estimates & pure premiums','Recognise heavy tails in real claims data'],
+sections:[
+{h:'What actuarial science really is',p:['Actuarial science sits at the intersection of <strong>mathematics, statistics, probability, finance and economics</strong>. Its purpose is to evaluate and manage risk in insurance, pensions, banking, healthcare and beyond.','An <strong>actuary</strong> is a professional who turns uncertainty into numbers a business can act on: assessing risk, pricing insurance, forecasting financially, and supporting decisions under risk. The key message: <strong>actuarial statistics transforms uncertain future losses into measurable and manageable risk</strong>.']},
+{h:'The three risk variables',p:['Every actuarial problem revolves around three quantities. <strong>Occurrence</strong> \u2014 will a claim event happen? <strong>Timing</strong> \u2014 if it happens, when? <strong>Severity</strong> \u2014 what will it cost to settle?','A car insurance policy illustrates all three: most policies have no accident (occurrence), an accident may strike early or late in the year (timing), and a fender-bender costs far less than a write-off (severity).']},
+{h:'Why model-based thinking wins',p:['Decisions can be based on empirical evidence, intuition, hope, a vote, or experience \u2014 but the approach this course champions is the <strong>model-based approach</strong>.','A <strong>model</strong> is a simplified mathematical description, constructed from the actuary\u2019s knowledge and experience combined with past data, used to forecast the future. Two criteria guide model selection: <strong>simplicity</strong> and <strong>conformity</strong> (the discrepancy between data and model).']},
+{h:'The actuarial modeling process',p:['Modelling is a loop, not a single step. Starting from experience and data, the actuary moves through <strong>model choice</strong>, <strong>model calibration</strong> (fitting to data), and <strong>model validation</strong> (goodness of fit). Other models are considered, one is selected, and finally the model is <strong>modified for the future</strong> \u2014 adjusting for inflation, new safety features, or autonomous vehicles.','Wrapping around this is the six-step learning pipeline: problem formulation, data acquisition, exploratory analysis, model development, validation, and decision support.']},
+{h:'Empirical estimation and its limits',p:['The simplest forecast is the historical average. A portfolio of 1,000 group-life certificates paid <strong>$580,000</strong> in benefits over five years; the empirical estimate of next year\u2019s benefit is simply that total divided by five.','It is intuitive \u2014 but it assumes the future behaves exactly like the past. Five years may be too short, mortality can fluctuate, and the group\u2019s age structure can shift. A proper model-based approach is built to close that gap.'],eg:{lab:'Worked example',html:'Empirical estimate \\(=\\dfrac{580{,}000}{5}=116{,}000\\). So next year\u2019s expected benefit payment is <strong>$116,000</strong>.'}},
+{h:'Pricing insurance from first principles',p:['Insurance pricing starts from one rule: total premiums collected must at least cover the expected total cost of claims. Expected cost is <strong>frequency \u00d7 severity</strong>, and the minimum (pure) premium divides that cost across the policies.','Pricing must also reflect <strong>differences in risk</strong>. Real premiums add loadings for administrative costs, profit, and a margin for uncertainty and extreme losses.'],eg:{lab:'Worked example',html:'1,000 drivers, 300 expected accidents, $500 average repair \\(\\Rightarrow\\) expected cost \\(=300\\times500=\\$150{,}000\\); minimum premium \\(=150{,}000/1{,}000=\\$150\\). With 400 males / 600 females and 200 / 100 accidents: male \\(=\\$250\\), female \\(\\approx\\$83.33\\).'}},
+{h:'Reading real data',p:['The lecture closes with 109 individual household theft claims stretching from a few dollars to tens of thousands. The actuary asks: are there anomalies? And can a single probability distribution capture this <strong>heavy-tailed</strong> behaviour? That question \u2014 choosing and constructing the right distribution \u2014 is the doorway into Lectures 2 and 3.'],pf:{lab:'Watch out',html:'An empirical estimate is only as good as the assumption that the past represents the future. Always ask whether the data window is long enough and whether the risk has structurally changed.'}}
+],
+terms:[['Actuary','A professional who uses mathematics, statistics, economics and finance to evaluate the financial impact of risk and uncertainty.'],['Model','A simplified mathematical description built from the actuary\u2019s knowledge and past data, used to forecast the future.'],['Risk variables','Occurrence, timing and severity \u2014 the three quantities at the heart of every actuarial problem.'],['Pure premium','The expected cost per policy: expected total claims divided by the number of policies.'],['Conformity','How well a model matches the data \u2014 the discrepancy between data and model.']],
+formulas:[['Empirical benefit estimate','Average past payout as a forecast','\\[ \\widehat{E}[\\text{Benefit}] = \\frac{\\text{total benefits over }n\\text{ years}}{n} \\]'],['Expected claim cost','Frequency times severity','\\[ E[\\text{Cost}] = (\\text{expected # of claims})\\times(\\text{average claim size}) \\]'],['Minimum (pure) premium','Premium must cover expected cost','\\[ \\text{Premium} = \\frac{\\text{expected total claim cost}}{\\text{number of policies}} \\]']],
+fnote:'Example: 1,000 drivers, 300 expected accidents, $500 average repair \u2192 expected cost $150,000, minimum premium = $150 per driver.',
+mindmap:{label:'Actuarial Statistics \u2014 Foundations',branches:[{label:'Actuarial Science',leaves:['Math & Statistics','Finance & Economics','Managing risk']},{label:'The Actuary',leaves:['Quantify risk','Price insurance','Forecast & decide']},{label:'Risk Variables',leaves:['Occurrence','Timing','Severity']},{label:'Modeling Process',leaves:['Model choice','Calibration','Validation','Modify for future']},{label:'Decision Approaches',leaves:['Empirical','Experience','Model-based \u2713']},{label:'Applications',leaves:['Pricing & ratemaking','Loss reserving','Claims data']}]},
+cards:[['What is actuarial science?','A multidisciplinary field applying mathematics, statistics, probability, finance and economics to evaluate and manage risk in insurance, pensions, banking and healthcare.'],['Name the three key actuarial risk variables.','Occurrence, timing, and severity.'],['Define an actuarial model.','A simplified mathematical description built from the actuary\u2019s knowledge and past data, used to forecast or predict the future.'],['Which two criteria guide model selection?','Simplicity and conformity \u2014 conformity measures the discrepancy between the data and the model.'],['List the stages of the actuarial modeling process.','Model choice \u2192 calibration \u2192 validation \u2192 consider other models \u2192 model selection \u2192 modify for the future.'],['A portfolio paid $580,000 over 5 years. Empirical estimate of next year\u2019s benefit?','\\(580{,}000 / 5 = \\$116{,}000\\).'],['What is the main weakness of an empirical estimate?','It assumes the future behaves exactly like the past; a short data window may give unstable inference.'],['1,000 drivers, 300 expected accidents, $500 average repair. Minimum premium?','Expected cost \\(300\\times500=\\$150{,}000\\); premium \\(=150{,}000/1{,}000=\\$150\\).'],['Why is a real premium higher than the pure premium?','It must also cover administrative costs, profit, and a margin for uncertainty and extreme losses.'],['Expected claim cost formula?','\\(E[\\text{Cost}] = (\\text{expected # of claims})\\times(\\text{average claim size})\\).'],['Why prefer a model-based approach over intuition?','It is systematic, reproducible, uses data explicitly, and can be validated and adjusted for the future.'],['What does the course\u2019s key message say actuarial statistics does?','It transforms uncertain future losses into measurable and manageable risk.']],
+suggest:['Explain occurrence, timing and severity with a concrete example.','Walk me through the six stages of the actuarial modeling process.','Re-derive the gender-based auto premiums step by step.','Why can an empirical estimate be misleading?']},
+
+{id:'l2',num:2,key:'l2',pages:45,tag:'Probability Review \u00b7 Chapters 2\u20133',title:'Modeling, Random Variables & Distributional Quantities',
+sub:'The mathematical core of the course: how a random variable is described, the moments and percentiles that summarise it, and how independent risks combine.',
+lead:'A random variable turns the outcome of a random phenomenon into a number. This lecture reviews the four functions that describe one \u2014 the CDF, survival function, density and probability function \u2014 then builds the distributional quantities actuaries depend on: raw and central moments, percentiles and Value-at-Risk, the excess-loss variable behind deductibles, and the generating functions that tame sums of risks.',
+objectives:['Use the CDF, survival function, pdf and pmf','Compute raw & central moments, CV, skewness','Define excess-loss & left-censored variables','Find percentiles and connect them to VaR','Use MGFs and PGFs for sums of risks'],
+sections:[
+{h:'From phenomenon to number: the random variable',p:['A <strong>random variable</strong> is a variable whose possible values are numerical outcomes of a random phenomenon. Its <strong>support</strong> is the set of all values it can take.','A variable is <strong>discrete</strong> if its support is at most countable (claim counts, accidents) \u2014 giving a step-shaped CDF. It is <strong>continuous</strong> if its CDF is smooth and differentiable. A <strong>mixed</strong> variable has both discrete masses and a continuous part.']},
+{h:'Four functions, one distribution',p:['The same distribution can be described four ways. The <strong>CDF</strong> \\(F_X(x)=P(X\\le x)\\) accumulates probability; it is non-decreasing, right-continuous, and runs from 0 to 1. The <strong>survival function</strong> \\(S_X(x)=1-F_X(x)\\) is its complement \u2014 the tail probability still ahead of \\(x\\).','For continuous variables the <strong>density</strong> \\(f(x)=F\'(x)=-S\'(x)\\) shows where probability is concentrated. For discrete variables the <strong>probability function</strong> \\(p(x)=P(X=x)\\) is read off the jumps of the CDF. By convention, survival functions are used when the variable measures time; CDFs when it measures dollars or losses.'],eg:{lab:'Two running models',html:'<strong>Model 1</strong> (age at death): \\(F(x)=0.01x\\) on \\([0,100]\\), so \\(S(x)=1-0.01x\\), \\(f(x)=0.01\\), \\(E[X]=50\\). &nbsp; <strong>Model 2</strong> (auto claim): \\(F(x)=1-\\bigl(2000/(x+2000)\\bigr)^3\\), \\(E[X]=1{,}000\\).'}},
+{h:'Summarising a distribution: moments',p:['The \\(k\\)-th <strong>raw moment</strong> \\(\\mu_k\'=E[X^k]\\); the first raw moment is the mean \\(\\mu\\). The \\(k\\)-th <strong>central moment</strong> \\(\\mu_k=E[(X-\\mu)^k]\\) measures deviation from the mean \u2014 the second central moment is the <strong>variance</strong> \\(\\sigma^2\\).','Together they describe shape: the mean sets <strong>location</strong>, variance sets <strong>spread</strong>, the coefficient of variation \\(\\text{CV}=\\sigma/\\mu\\) gives relative spread, and skewness \\(\\mu_3/\\sigma^3\\) measures <strong>asymmetry</strong>. Higher moments describe tail heaviness \u2014 critical in insurance.']},
+{h:'Losses under a deductible',p:['For a deductible \\(d\\) with \\(P(X>d)>0\\), the <strong>excess-loss (per-payment) variable</strong> \\(Y^P=X-d\\mid X>d\\) is the payment above the deductible given a claim occurred; its mean is the <strong>mean excess loss function</strong> \\(e_X(d)\\).','The <strong>left-censored and shifted (per-loss) variable</strong> \\(Y^L=(X-d)_+\\) keeps every loss but sets those at or below \\(d\\) to zero. \\(Y^P\\) conditions on a payment occurring; \\(Y^L\\) averages over all losses including zeros.']},
+{h:'Percentiles and Value-at-Risk',p:['The <strong>100p-th percentile</strong> \\(\\pi_p\\) satisfies \\(F(\\pi_p^-)\\le p\\le F(\\pi_p)\\). In actuarial risk management this is <strong>Value-at-Risk</strong>: \\(\\mathrm{VaR}_p=\\pi_p\\). It answers \u201chow bad can it plausibly get?\u201d and underpins solvency analysis, capital allocation and reinsurance pricing.']},
+{h:'Adding up risks',p:['For aggregate claims \\(S_K=X_1+\\cdots+X_K\\), means always add: \\(E[S_K]=\\sum E[X_i]\\). If the risks are <strong>independent</strong>, variances add too: \\(\\mathrm{Var}(S_K)=\\sum\\mathrm{Var}(X_i)\\). By the CLT the standardised sum is approximately standard normal.']},
+{h:'Generating functions',p:['The <strong>MGF</strong> \\(M_X(z)=E[e^{zX}]\\) suits continuous variables; the <strong>PGF</strong> \\(P_X(z)=E[z^X]\\) suits discrete ones; they link via \\(M_X(z)=P_X(e^z)\\). For independent sums the MGF of the sum is the <strong>product</strong> of the MGFs. This is why Gamma variables with a common scale stay Gamma under addition, and why the Poisson has \\(P_X(z)=e^{\\lambda(z-1)}\\).'],pf:{lab:'Watch out',html:'A density \\(f(x)\\) is for <em>continuous</em> variables; a probability function \\(p(x)\\) is for <em>discrete</em> ones. Don\u2019t mix them. And a moment may simply not exist if its integral diverges.'}}
+],
+terms:[['Survival function','\\(S(x)=P(X>x)=1-F(x)\\) \u2014 the tail probability remaining above \\(x\\).'],['Excess loss variable','\\(Y^P=X-d\\) given \\(X>d\\) \u2014 payment above a deductible, conditional on a claim.'],['Left-censored & shifted','\\(Y^L=(X-d)_+\\) \u2014 keeps all losses but zeros those at or below \\(d\\).'],['Value-at-Risk','\\(\\mathrm{VaR}_p=\\pi_p\\), the 100p-th percentile \u2014 a core capital and solvency measure.'],['Generating function','MGF \\(M(z)=E[e^{zX}]\\) and PGF \\(P(z)=E[z^X]\\) \u2014 they uniquely characterise a distribution.']],
+formulas:[['Distribution function','Probability accumulated up to x','\\[F_X(x)=P(X\\le x)\\]'],['Survival function','Complement of the CDF','\\[S_X(x)=P(X>x)=1-F_X(x)\\]'],['Density function','Differentiate the CDF (continuous)','\\[f_X(x)=F_X\'(x)=-S_X\'(x),\\quad P(a<X\\le b)=\\int_a^b f(x)\\,dx\\]'],['Probability function','Jumps of a discrete CDF','\\[p_X(x_i)=F(x_i)-F(x_i^-)\\]'],['Raw & central moments','Mean, variance and shape','\\[\\mu_k\'=E[X^k],\\quad\\mu_k=E[(X-\\mu)^k],\\quad\\sigma^2=\\mu_2\\]'],['CV & skewness','Relative spread and asymmetry','\\[\\text{CV}=\\frac{\\sigma}{\\mu},\\qquad\\text{skewness}=\\frac{\\mu_3}{\\sigma^3}\\]'],['Mean excess loss','Average payment above a deductible','\\[e_X(d)=E[X-d\\mid X>d]\\]'],['Percentile / VaR','The 100p-th percentile','\\[F(\\pi_p^-)\\le p\\le F(\\pi_p),\\qquad\\mathrm{VaR}_p=\\pi_p\\]'],['Sum of random variables','Means add; variances add under independence','\\[E[S_K]=\\sum E[X_i],\\qquad\\mathrm{Var}(S_K)=\\sum\\mathrm{Var}(X_i)\\]'],['Generating functions','MGFs of independent sums multiply','\\[M_X(z)=E[e^{zX}],\\quad P_X(z)=E[z^X],\\quad M_{S_K}(z)=\\prod_j M_{X_j}(z)\\]']],
+fnote:'Two running examples \u2014 Model 1: age at death, F(x)=0.01x on [0,100]; Model 2: auto claim, F(x)=1\u2212(2000/(x+2000))\u00b3.',
+mindmap:{label:'Random Variables & Distributional Quantities',branches:[{label:'Describing a RV',leaves:['CDF F(x)','Survival S(x)','Density f(x)','Probability p(x)']},{label:'Types of RV',leaves:['Discrete','Continuous','Mixed']},{label:'Moments',leaves:['Raw moments','Central moments','Variance & SD','CV & Skewness']},{label:'Coverage Variables',leaves:['Excess loss Y\u1d3e','Mean excess e(d)','Left-censored (X\u2212d)\u208a']},{label:'Percentiles',leaves:['\u03c0\u209a','Median','Value-at-Risk']},{label:'Sums & Gen. Fns',leaves:['Sum S\u2096','MGF','PGF','Poisson & Gamma']}]},
+cards:[['Define the CDF.','\\(F_X(x)=P(X\\le x)\\) \u2014 the probability that \\(X\\) is at most \\(x\\).'],['Define the survival function.','\\(S(x)=P(X>x)=1-F(x)\\) \u2014 the remaining tail probability above \\(x\\).'],['How is the density obtained from F and S?','\\(f(x)=F\'(x)=-S\'(x)\\).'],['How do you get the pmf from a discrete CDF?','From its jumps: \\(p(x_i)=F(x_i)-F(x_i^-)\\).'],['When is the survival function preferred?','When the variable measures time; the CDF is preferred for dollars or losses.'],['Define the k-th raw moment.','\\(\\mu_k\'=E[X^k]\\); the first raw moment is the mean \\(\\mu\\).'],['Define the k-th central moment. What is the 2nd?','\\(\\mu_k=E[(X-\\mu)^k]\\); the second central moment \\(\\mu_2\\) is the variance \\(\\sigma^2\\).'],['What do CV and skewness measure?','\\(\\text{CV}=\\sigma/\\mu\\) measures relative spread; skewness \\(=\\mu_3/\\sigma^3\\) measures asymmetry.'],['Define the excess-loss variable.','\\(Y^P=X-d\\) given \\(X>d\\) \u2014 payment above a deductible, conditional on a claim exceeding \\(d\\).'],['Define the left-censored & shifted variable.','\\(Y^L=(X-d)_+\\): 0 if \\(X\\le d\\), else \\(X-d\\) \u2014 keeps all losses but zeros those below \\(d\\).'],['Difference between Y\u1d3e and Y\u1d38?','\\(Y^P\\) conditions on a payment (\\(X>d\\)); \\(Y^L\\) keeps all losses including the zeros.'],['Define the 100p-th percentile / VaR.','Any \\(\\pi_p\\) with \\(F(\\pi_p^-)\\le p\\le F(\\pi_p)\\); \\(\\mathrm{VaR}_p=\\pi_p\\).'],['For independent X\u2081\u2026X\u2096, give E[S\u2096] and Var(S\u2096).','\\(E[S_K]=\\sum E[X_i]\\); \\(\\mathrm{Var}(S_K)=\\sum\\mathrm{Var}(X_i)\\).'],['MGF of a sum of independent variables?','The product of their MGFs: \\(M_{S_K}(z)=\\prod_j M_{X_j}(z)\\).'],['PGF and MGF of Poisson(\\(\\lambda\\))?','PGF \\(e^{\\lambda(z-1)}\\); MGF \\(e^{\\lambda(e^z-1)}\\).']],
+suggest:['Explain the survival function using Model 2.','How do I get the PMF from the jumps of a discrete CDF?','Compare excess-loss and left-censored-shifted variables.','Show why the MGF of an independent sum is a product.']},
+
+{id:'l3',num:3,key:'l3',pages:30,tag:'Chapter 4 \u00b7 Characteristics of Models',title:'Characteristics of Actuarial Models',
+sub:'Parametric and scale distributions, deterministic versus stochastic models, and the mixture distributions that capture heterogeneous claim behaviour.',
+lead:'An actuarial model is a mathematical representation of uncertain future financial events \u2014 losses, claims, survival, investments, premiums and obligations. This chapter classifies models: parametric families fixed by a finite set of parameters, scale families closed under proportional change, and mixture distributions that blend several components to model populations with very different risks.',
+objectives:['Define parametric distributions & parameters','Identify scale families and why they matter','Contrast deterministic & stochastic models','Construct k-point mixture distributions','Build an empirical model from a sample'],
+sections:[
+{h:'What an actuarial model represents',p:['An <strong>actuarial model</strong> is a mathematical representation of uncertain future financial events: losses, claims, survival, investments, premiums and future obligations. Its objective is to evaluate the <strong>balance between future revenues and future expenditures</strong> under uncertainty.']},
+{h:'Parametric distributions',p:['A <strong>parametric distribution</strong> is a set of distribution functions in which each member is fully determined by a fixed, finite number of numerical parameters. The Normal distribution \\(X\\sim N(\\mu,\\sigma^2)\\) is the textbook example: once \\(\\mu\\) and \\(\\sigma^2\\) are known, the distribution is completely specified. Fewer parameters generally means simpler and easier to estimate.']},
+{h:'Scale distributions',p:['A parametric family is a <strong>scale distribution</strong> if multiplying a member by a positive constant \\(c\\) produces another member of the same family \u2014 that is, \\(Y=cX\\) stays in the family. This is exactly the property needed to model <strong>inflation</strong>, changes in monetary units, and proportional changes in claim amounts.'],eg:{lab:'Worked example \u2014 the exponential',html:'If \\(F_X(x)=1-e^{-x/\\theta}\\) and \\(Y=cX\\), then \\(F_Y(y)=\\Pr(X\\le y/c)=1-e^{-y/(c\\theta)}\\). So \\(Y\\sim\\text{Exp}(c\\theta)\\) \u2014 the exponential is a scale distribution.'}},
+{h:'Deterministic versus stochastic models',p:['A <strong>deterministic</strong> model has no randomness: fixed cash flows, fixed interest rates, predictable outcomes. A <strong>stochastic</strong> model includes randomness: uncertain future claims, random interest rates, probabilistic outcomes. Moving from deterministic to stochastic is the act of admitting \u2014 and then quantifying \u2014 risk.']},
+{h:'Finite mixture distributions',p:['A <strong>mixture distribution</strong> is useful when an observed phenomenon may arise from several underlying sources. A dental claim may come from a routine checkup, a filling, a crown, or surgery \u2014 each with its own claim distribution.','For component variables with CDFs \\(F_{X_j}\\), the variable \\(Y\\) is a <strong>k-point mixture</strong> if \\(F_Y(y)=\\sum_j a_j F_{X_j}(y)\\) with weights \\(a_j>0\\) summing to one. The mixture depends only on the <strong>marginal</strong> component distributions, not their joint distribution.']},
+{h:'Mixtures in action',p:['A two-Pareto mixture captures liability claims by combining a component for <strong>frequent small claims</strong> with one for <strong>infrequent large claims</strong>. A <strong>mixture of exponentials</strong> \\(F(x)=1-\\sum a_j e^{-x/\\theta_j}\\) is a celebrated all-purpose loss model whose parameter count grows with the number of components \\(K\\). A 50-50 mixture of two gammas with the same scale but very different shapes produces a striking <strong>bimodal</strong> density.'],eg:{lab:'Worked example \u2014 bimodal gamma',html:'Gamma\\((\\alpha=4,\\theta=7)\\) and Gamma\\((\\alpha=15,\\theta=7)\\): gamma mode \\(=(\\alpha-1)\\theta\\) gives peaks at \\(21\\) and \\(98\\); the blended density \\(f(x)=0.5f_1(x)+0.5f_2(x)\\) is bimodal.'}},
+{h:'Data-dependent and empirical models',p:['A <strong>data-dependent distribution</strong> depends on the observed data; its complexity grows with the sample. The simplest is the <strong>empirical model</strong>: a discrete distribution on a sample of size \\(n\\) that assigns probability \\(1/n\\) to each observed point \u2014 so \\(p(x)=\\text{frequency}(x)/n\\).'],pf:{lab:'Watch out',html:'A mixture\u2019s parameter count is <em>not</em> fixed \u2014 it grows with the number of components \\(K\\) (e.g. \\(K=2\\to3\\) free parameters, \\(K=4\\to7\\)). If \\(K\\) itself is unknown, it becomes a parameter too.'}}
+],
+terms:[['Parametric distribution','A family fully determined by a fixed, finite set of numerical parameters.'],['Scale distribution','A family where \\(Y=cX\\) (\\(c>0\\)) belongs to the same family \u2014 useful for inflation.'],['Mixture distribution','\\(F_Y(y)=\\sum a_j F_{X_j}(y)\\) with weights \\(a_j>0\\) summing to one.'],['Stochastic model','A model with randomness \u2014 uncertain claims, random rates, probabilistic outcomes.'],['Empirical model','A discrete distribution giving probability \\(1/n\\) to each of \\(n\\) observed data points.']],
+formulas:[['Scale distribution','Closed under multiplication by c > 0','\\[Y=cX,\\ c>0\\;\\Rightarrow\\; Y\\text{ in the same family}\\]'],['Exponential is a scale family','Scaling rescales the parameter','\\[F_X(x)=1-e^{-x/\\theta}\\;\\Rightarrow\\; Y=cX\\sim\\text{Exp}(c\\theta)\\]'],['k-point mixture','A weighted blend of component CDFs','\\[F_Y(y)=\\sum_{j=1}^{k}a_j F_{X_j}(y),\\qquad a_j>0,\\ \\sum_j a_j=1\\]'],['Mixture of exponentials','Flexible all-purpose loss model','\\[F(x)=1-\\sum_{j=1}^{K}a_j\\,e^{-x/\\theta_j}\\]'],['Mixture hazard rate','Density-weighted average of component rates','\\[h(x)=\\frac{\\sum_j a_j\\,\\theta_j^{-1}e^{-x/\\theta_j}}{\\sum_j a_j\\,e^{-x/\\theta_j}}\\]'],['Empirical model','Each observation carries equal weight','\\[p(x)=\\frac{\\text{frequency of }x}{n}\\]']],
+fnote:'Example 4.6: 50\u201350 mixture of Gamma(\u03b1=4,\u03b8=7) and Gamma(\u03b1=15,\u03b8=7) \u2192 bimodal density with modes 21 and 98.',
+mindmap:{label:'Characteristics of Actuarial Models',branches:[{label:'Actuarial Model',leaves:['Losses & claims','Survival & investments','Revenue vs expenditure']},{label:'Parametric',leaves:['Fixed finite parameters','Normal(\u03bc,\u03c3\u00b2)','Fewer = simpler']},{label:'Scale Distributions',leaves:['Y = cX','Inflation & currency','Exponential\u2192Exp(c\u03b8)']},{label:'Deterministic vs Stochastic',leaves:['No randomness','Random claims & rates']},{label:'Mixtures',leaves:['k-point mixture','Weights sum to 1','Pareto/Exp/Gamma','Bimodal shapes']},{label:'Data-Dependent',leaves:['Grows with data','Nonparametric','Empirical 1/n']}]},
+cards:[['What does an actuarial model represent?','Uncertain future financial events \u2014 losses, claims, survival, investments, premiums and obligations.'],['Define a parametric distribution.','A family where each member is fully determined by a fixed, finite set of numerical parameters.'],['What makes a family a scale distribution?','Multiplying a member by \\(c>0\\) gives another member of the same family: \\(Y=cX\\).'],['Why do scale distributions matter actuarially?','They model inflation, currency changes, and proportional changes in claim amounts.'],['If \\(X\\sim\\text{Exp}(\\theta)\\), what is \\(Y=cX\\)?','\\(Y\\sim\\text{Exp}(c\\theta)\\) \u2014 the exponential is a scale family.'],['Deterministic versus stochastic model?','Deterministic: no randomness, fixed cash flows. Stochastic: random claims, rates, probabilistic outcomes.'],['Define a k-point mixture distribution.','\\(F_Y(y)=\\sum_j a_j F_{X_j}(y)\\) with weights \\(a_j>0\\) summing to 1.'],['A mixture\u2019s distribution depends on what?','Only the marginal distributions of the components, not their joint distribution.'],['Why use a two-Pareto mixture for liability claims?','To capture frequent small claims and infrequent large claims with few parameters (parsimony).'],['Why is a mixture\u2019s parameter count not fixed?','It grows with the number of components \\(K\\) (\\(K=2\\to3\\) free params, \\(K=4\\to7\\)).'],['What creates the bimodal shape in the gamma-mixture example?','Two gamma components with the same scale but very different shapes, with modes \\((\\alpha-1)\\theta\\) at 21 and 98.'],['Define the empirical model.','A discrete distribution on sample size \\(n\\) assigning probability \\(1/n\\) to each observed point.']],
+suggest:['Prove that the exponential distribution is a scale distribution.','When should I use a mixture instead of a single distribution?','Explain how the bimodal shape in the gamma mixture arises.','Build the empirical model for the sample {3,5,6,6,6,7,7,10}.']}
+];
+
+const KB_ALL=`LECTURE 1 — Welcome to STAT 341. Actuarial Science: mathematics, statistics, probability, finance, economics applied to risk in insurance, pensions, banking, healthcare. An actuary quantifies risk, prices insurance, forecasts, supports decisions. The three actuarial risk variables: occurrence, timing, severity. Decision approaches: empirical, intuition, hope, vote, experience, and the preferred model-based approach. A model is a simplified mathematical description from knowledge+experience+past data. Selection criteria: simplicity and conformity (discrepancy between data and model). Modeling process stages: model choice, calibration, validation, consider other models, model selection, modify for the future. Learning pipeline: problem formulation, data acquisition, exploratory analysis, model development, validation, decision support. Empirical example: 1,000 group-life certificates, $580,000 in 5 years -> next-year estimate = 580000/5 = $116,000. Auto pricing: 1,000 drivers, 300 accidents, $500 average repair -> expected cost $150,000, minimum premium $150. Gender: 400 male/600 female, 200/100 accidents -> male premium $250, female $83.33. Real premiums add admin cost, profit, uncertainty loading. Household theft claims: 109 values up to $32,043, heavy-tailed. Course catalog: actuarial models; classifying/creating distributions; frequency & severity with deductibles/limits/coinsurance; aggregate loss & compound models; computing aggregate distributions; comparison of computing methods; ruin models.
+
+LECTURE 2 — Modeling, Random Variables & Distributional Quantities (Chapters 2-3). A random variable gives numerical outcomes of a random phenomenon. Support = set of all values. Discrete = countable support, step CDF. Continuous = smooth CDF. Mixed = both. CDF F_X(x)=P(X<=x): non-decreasing, right-continuous, 0 to 1. Survival S_X(x)=P(X>x)=1-F_X(x); F+S=1. pdf f(x)=F'(x)=-S'(x); P(a<X<=b)=integral_a^b f. pmf p(x)=P(X=x) for discrete; p(x_i)=F(x_i)-F(x_i^-). Model 1: F(x)=0.01x on [0,100], f=0.01, E[X]=50, E[X^2]=3333.33. Model 2: F(x)=1-(2000/(x+2000))^3, f(x)=3(2000)^3/(x+2000)^4, E[X]=1000, E[X^2]=4,000,000. Raw moment mu'_k=E[X^k]; mean=first. Central moment mu_k=E[(X-mu)^k]; variance sigma^2=mu_2; CV=sigma/mu; skewness=mu_3/sigma^3. Excess loss Y^P=X-d|X>d; mean excess e_X(d)=E[X-d|X>d]. Left-censored Y^L=(X-d)_+=0 if X<=d else X-d. Percentile pi_p: F(pi_p^-)<=p<=F(pi_p); median=pi_0.50; VaR_p=pi_p; used for solvency, capital, reinsurance. Aggregate S_K=sum X_i; E[S_K]=sum E[X_i]; if independent Var(S_K)=sum Var(X_i); CLT. MGF M_X(z)=E[e^{zX}]; PGF P_X(z)=E[z^X]; M_X(z)=P_X(e^z). For independent sums: M_{S_K}=product M_{X_j}. Gamma with common scale stays Gamma. Poisson(lambda): PGF e^{lambda(z-1)}, MGF e^{lambda(e^z-1)}.
+
+LECTURE 3 — Chapter 4: Characteristics of Actuarial Models. Actuarial model = mathematical representation of uncertain future financial events (losses, claims, survival, investments, premiums, obligations); objective = balance future revenues vs expenditures under uncertainty. Parametric distribution: each member fully determined by fixed finite parameters (e.g. Normal(mu,sigma^2)). Scale distribution: Y=cX, c>0 stays in family; useful for inflation, currency, proportional claim changes. Exponential F(x)=1-e^{-x/theta}: Y=cX gives Y~Exp(ctheta). Deterministic: no randomness, fixed. Stochastic: random claims, rates, probabilistic outcomes. Mixture: k-point, F_Y(y)=sum a_j F_{X_j}(y), a_j>0, sum=1. Mixture of two Paretos: captures small frequent + large infrequent claims, parsimonious. Mixture of exponentials: F=1-sum a_j e^{-x/theta_j}; hazard rate h(x)=[sum a_j/theta_j e^{-x/theta_j}]/[sum a_j e^{-x/theta_j}]; param count grows with K. Mixture of two gammas 50-50, theta=7, alpha=4 and alpha=15: modes (alpha-1)theta=21 and 98, bimodal density. Data-dependent distributions: complexity grows with data, nonparametric. Empirical model: probability 1/n per observation, p(x)=freq(x)/n; example {3,5,6,6,6,7,7,10} -> 1/8 each.`;
+
+const MODES=[{id:'new',label:'New to this',p:'The student is new to the topic. Start from intuition and analogies, define every symbol, move step by step, assume no prior knowledge.'},{id:'refresh',label:'Quick refresh',p:'The student already knows this. Be concise, lead with the key result, skip basic build-up.'},{id:'exam',label:'Exam prep',p:'The student is preparing for an exam (SOA FAM/ASTAM). Emphasise exact definitions, exam-relevant formulas, common traps, and include a worked numerical example.'},{id:'stuck',label:"I'm stuck",p:'The student is confused. Diagnose the likely misconception, explain in small steps, and end with one check-for-understanding question.'}];
+
+let current=LECTURES[0],activeTab='lesson',mode='new';
+const chats={},slideState={},fcState={};
+let busy=false;
+
+/* sidebar */
+const lecListEl=document.getElementById('lecList'),mobileSel=document.getElementById('mobileSelect');
+LECTURES.forEach(L=>{
+  const b=document.createElement('button');
+  b.className='lec'+(L.id===current.id?' active':'');b.dataset.id=L.id;
+  b.innerHTML=`<div class="num">${L.num}</div><div class="lc-body"><div class="lc-tag">${L.tag}</div><div class="lc-name">${L.title}</div><div class="lc-meta">${L.pages} slides &middot; ${L.cards.length} cards</div></div>`;
+  b.onclick=()=>selectLecture(L.id);lecListEl.appendChild(b);
+  const o=document.createElement('option');o.value=L.id;o.textContent=`Lecture ${L.num} \u2014 ${L.title}`;mobileSel.appendChild(o);
+});
+mobileSel.onchange=e=>selectLecture(e.target.value);
+
+function selectLecture(id){current=LECTURES.find(L=>L.id===id);activeTab='lesson';document.querySelectorAll('.lec').forEach(el=>el.classList.toggle('active',el.dataset.id===id));mobileSel.value=id;renderContent();window.scrollTo({top:0,behavior:'smooth'});}
+
+const contentEl=document.getElementById('content');
+function renderContent(){
+  const L=current;
+  contentEl.innerHTML=`<div class="lec-head"><div class="lh-tag">Lecture ${L.num} &middot; ${L.tag}</div><h1>${L.title}</h1><div class="lh-sub">${L.sub}</div></div>
+  <div class="tabs"><button class="tab" data-tab="lesson"><span class="ti">&#x25C8;</span>Lesson</button><button class="tab" data-tab="formulas"><span class="ti">&#x2211;</span>Formulas</button><button class="tab" data-tab="mindmap"><span class="ti">&#x2756;</span>Mind Map</button><button class="tab" data-tab="cards"><span class="ti">&#x25A4;</span>Flashcards</button><button class="tab" data-tab="slides"><span class="ti">&#x25A6;</span>Slides</button><button class="tab tutor" data-tab="tutor"><span class="ti">&#x273B;</span>AI Tutor</button></div>
+  <section class="panel" data-panel="lesson">${lessonHTML(L)}</section>
+  <section class="panel" data-panel="formulas">${formulasHTML(L)}</section>
+  <section class="panel" data-panel="mindmap">${mindmapHTML(L)}</section>
+  <section class="panel" data-panel="cards"></section>
+  <section class="panel" data-panel="slides">${slidesHTML(L)}</section>
+  <section class="panel" data-panel="tutor">${tutorHTML(L)}</section>`;
+  contentEl.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchTab(t.dataset.tab));
+  switchTab(activeTab);
+}
+function switchTab(name){
+  activeTab=name;
+  contentEl.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+  contentEl.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.dataset.panel===name));
+  if(name==='lesson'||name==='formulas') typeset(contentEl.querySelector('[data-panel="'+name+'"]'));
+  if(name==='mindmap') wireMindmap(current);
+  if(name==='cards') mountCards(current);
+  if(name==='slides') initSlides(current);
+  if(name==='tutor'){mountTutor(current);setTimeout(()=>{const ta=document.getElementById('chatInput');if(ta)ta.focus();},60);}
+}
+
+/* lesson */
+function lessonHTML(L){
+  const secs=L.sections.map((s,i)=>{
+    let boxes='';
+    if(s.eg) boxes+=`<div class="box eg"><div class="bx-lab">&#x270E; ${s.eg.lab}</div><div>${s.eg.html}</div></div>`;
+    if(s.pf) boxes+=`<div class="box pf"><div class="bx-lab">&#x26A0; ${s.pf.lab}</div><div>${s.pf.html}</div></div>`;
+    return `<div class="lsec"><h3><span class="ls-n">${String(i+1).padStart(2,'0')}</span>${s.h}</h3>${s.p.map(p=>`<p>${p}</p>`).join('')}${boxes}</div>`;
+  }).join('');
+  return `<p class="lead"><span class="drop">${L.lead}</span></p>
+  <div class="obj-strip">${L.objectives.map(o=>`<span><span class="ck">&#x2713;</span>${o}</span>`).join('')}</div>
+  <div class="sec-h">The lesson, in depth</div>${secs}
+  <div class="sec-h">Key terms</div><div class="terms">${L.terms.map(t=>`<div class="term"><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}</div>
+  <div class="cta-tutor"><div class="ct-ico">&#x273B;</div><div class="ct-body"><b>Not clear yet? Ask the live AI tutor.</b><p>It explains any topic in the course in depth, in your lectures' own notation.</p></div><button class="sb-btn gold" onclick="switchTab('tutor')">Open the AI Tutor &rarr;</button></div>`;
+}
+
+/* formulas */
+function formulasHTML(L){
+  return `<p style="font-size:16px;color:var(--paper-dim);margin-bottom:16px">Every formula from Lecture ${L.num}. Tap the AI Tutor for a full derivation of any of them.</p>
+  <div class="fcard">${L.formulas.map(f=>`<div class="frow"><div class="fname">${f[0]}<small>${f[1]}</small></div><div class="fmath">${f[2]}</div></div>`).join('')}</div>
+  <div class="fnote"><span style="color:var(--gold)">&#x270E;</span><span>${L.fnote}</span></div>`;
+}
+
+/* mind map */
+function mindmapHTML(L){
+  return `<p class="mm-intro">A radial map of how Lecture ${L.num}'s ideas connect. <strong style="color:var(--gold-soft)">Click any node</strong> to ask the AI tutor about it in detail.</p>
+  <div class="mm-frame">${buildMindmap(L.mindmap)}</div>
+  <div class="mm-hint">Gold nodes are major themes &mdash; outer nodes are the specific concepts within them.</div>`;
+}
+function buildMindmap(mm){
+  const W=960,H=720,cx=W/2,cy=H/2,R1=205,R2=312,nb=mm.branches.length;
+  let links='',nodes='';
+  mm.branches.forEach((br,i)=>{
+    const ang=(-90+i*(360/nb))*Math.PI/180,bx=cx+R1*Math.cos(ang),by=cy+R1*Math.sin(ang);
+    links+=`<line x1="${cx}" y1="${cy}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" class="ml-trunk"/>`;
+    const m=br.leaves.length,spread=Math.min(56,18+m*9);
+    br.leaves.forEach((lf,j)=>{
+      const off=(m===1?0:(-spread/2+j*(spread/(m-1))))*Math.PI/180,la=ang+off;
+      const lx=cx+R2*Math.cos(la),ly=cy+R2*Math.sin(la);
+      links+=`<line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" class="ml-twig"/>`;
+      nodes+=fo(lx,ly,lf,'leaf');
+    });
+    nodes+=fo(bx,by,br.label,'branch');
+  });
+  nodes+=fo(cx,cy,mm.label,'core');
+  return `<svg viewBox="0 0 ${W} ${H}" class="mindsvg" xmlns="http://www.w3.org/2000/svg">${links}${nodes}</svg>`;
+  function fo(x,y,label,cls){
+    const w=cls==='core'?210:cls==='branch'?Math.min(175,label.length*7.5+28):Math.min(162,label.length*6.6+24);
+    const h=cls==='core'?80:cls==='branch'?40:34;
+    const esc=label.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return `<foreignObject x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="mn ${cls}" data-label="${esc}">${esc}</div></foreignObject>`;
+  }
+}
+function wireMindmap(L){
+  contentEl.querySelectorAll('[data-panel="mindmap"] .mn.branch,[data-panel="mindmap"] .mn.leaf')
+    .forEach(n=>n.onclick=()=>goAsk(`Explain "${n.getAttribute('data-label')}" in detail, in the context of Lecture ${L.num} (${L.title}). Define it clearly, give the intuition, and show how it fits into the course.`,`Explain: ${n.getAttribute('data-label')}`));
+}
+
+/* flashcards */
+function mountCards(L){
+  if(!fcState[L.id]) fcState[L.id]={order:L.cards.map((_,i)=>i),idx:0,flipped:false,known:new Set(),reviewed:new Set()};
+  renderCards(L);
+}
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function renderCards(L){
+  const panel=contentEl.querySelector('[data-panel="cards"]'),st=fcState[L.id],total=L.cards.length,done=st.reviewed.size;
+  if(done>=total&&total>0){
+    panel.innerHTML=`<div class="fc-done"><div class="fd-ico">&#x2726;</div><h3>Deck complete</h3><p>You reviewed all ${total} cards &mdash; <strong style="color:var(--ok)">${st.known.size} known</strong>, <strong style="color:var(--warn)">${total-st.known.size} to revisit</strong>.</p><div class="fc-controls"><button class="sb-btn" id="fcRestart">&#x21BA; Study again</button><button class="sb-btn again" id="fcReview">Review hard ones (${total-st.known.size})</button><button class="sb-btn gold" onclick="switchTab('tutor')">Ask the tutor</button></div></div>`;
+    panel.querySelector('#fcRestart').onclick=()=>{fcState[L.id]={order:shuf(L.cards.map((_,i)=>i)),idx:0,flipped:false,known:new Set(),reviewed:new Set()};renderCards(L);};
+    panel.querySelector('#fcReview').onclick=()=>{const hard=L.cards.map((_,i)=>i).filter(i=>!st.known.has(i));if(!hard.length)return;fcState[L.id]={order:shuf(hard),idx:0,flipped:false,known:new Set(),reviewed:new Set()};renderCards(L);};
+    return;
+  }
+  const ci=st.order[st.idx],card=L.cards[ci],pct=Math.round(done/total*100);
+  panel.innerHTML=`<p style="font-size:15.5px;color:var(--paper-dim);margin-bottom:14px">Active-recall flashcards for Lecture ${L.num}. Tap a card to flip it, then mark whether you knew it.</p>
+  <div class="fc-bar"><div class="fc-prog"><i style="width:${pct}%"></i></div><div class="fc-stat">${done}/${total} reviewed &nbsp;&middot;&nbsp; <span style="color:var(--ok)">&#x2713; ${st.known.size}</span></div></div>
+  <div class="deck"><div class="fcrd${st.flipped?' flipped':''}" id="theCard"><div class="flip-inner">
+    <div class="face front"><div class="fc-tag">Lecture ${L.num} &middot; Card ${st.idx+1} of ${total}</div><div class="fc-text">${card[0]}</div><div class="fc-hint">tap to reveal the answer</div></div>
+    <div class="face back"><div class="fc-tag">Answer</div><div class="fc-text">${card[1]}</div><div class="fc-ask" id="fcAsk">Ask the tutor &rarr;</div></div>
+  </div></div></div>
+  <div class="fc-controls"><button class="sb-btn" id="fcPrev">&#x2190; Prev</button><button class="sb-btn" id="fcFlip">&#x21BB; Flip</button><button class="sb-btn" id="fcShuffle">&#x2928; Shuffle</button><button class="sb-btn" id="fcSkip">Skip &rarr;</button></div>
+  <div class="fc-rate"><button class="sb-btn again" id="fcAgain">&#x2715; Still learning</button><button class="sb-btn ok" id="fcKnown">&#x2713; Got it</button></div>`;
+  const cardEl=panel.querySelector('#theCard');
+  cardEl.onclick=e=>{if(e.target.id==='fcAsk')return;st.flipped=!st.flipped;cardEl.classList.toggle('flipped',st.flipped);};
+  panel.querySelector('#fcAsk').onclick=()=>goAsk(`Explain in full detail: ${card[0]}`,card[0]);
+  panel.querySelector('#fcFlip').onclick=()=>{st.flipped=!st.flipped;cardEl.classList.toggle('flipped',st.flipped);};
+  panel.querySelector('#fcPrev').onclick=()=>{if(st.idx>0){st.idx--;st.flipped=false;renderCards(L);}};
+  panel.querySelector('#fcSkip').onclick=()=>{st.idx=(st.idx+1)%total;st.flipped=false;renderCards(L);};
+  panel.querySelector('#fcShuffle').onclick=()=>{st.order=shuf(st.order.slice());st.idx=0;st.flipped=false;renderCards(L);};
+  panel.querySelector('#fcKnown').onclick=()=>rate(L,ci,true);
+  panel.querySelector('#fcAgain').onclick=()=>rate(L,ci,false);
+  typeset(panel);
+}
+function rate(L,ci,known){const st=fcState[L.id];st.reviewed.add(ci);if(known)st.known.add(ci);else st.known.delete(ci);if(st.idx<st.order.length-1)st.idx++;else st.idx=0;st.flipped=false;renderCards(L);}
+
+/* slides — loads from ./slides/lectureN.pdf; file picker fallback */
+function slidesHTML(L){
+  return `<p style="font-size:15.5px;color:var(--paper-dim);margin-bottom:16px">The full Lecture ${L.num} deck &mdash; ${L.pages} slides. <strong style="color:var(--gold-soft)">Explain this slide</strong> sends the current slide straight to the AI tutor.</p>
+  <div class="slidebox"><div class="slide-bar"><button class="sb-btn" id="sPrev">&#x2190; Prev</button><span class="sb-count">Slide <input id="sPage" type="text" inputmode="numeric"> / <span id="sTotal">&ndash;</span></span><button class="sb-btn" id="sNext">Next &#x2192;</button><button class="sb-btn" id="sZoomOut">&minus;</button><button class="sb-btn" id="sZoomIn">+</button><div class="sb-spacer"></div><button class="sb-btn gold" id="sExplain">&#x273B; Explain this slide</button></div><div class="slide-stage" id="slideStage"><div class="slide-load"><div class="spinner"></div><div>Loading deck&hellip;</div></div></div></div>`;
+}
+function initSlides(L){
+  const stage=document.getElementById('slideStage');if(!stage)return;
+  if(!window.pdfjsLib){stage.innerHTML='<div class="slide-load">PDF engine still loading &mdash; switch to another tab and come back.</div>';return;}
+  if(!slideState[L.key])slideState[L.key]={page:1,scale:1.4,doc:null};
+  const st=slideState[L.key];
+  wireSlideControls(L);
+  if(st.doc){renderSlide(L);return;}
+  pdfjsLib.getDocument(`./slides/lecture${L.num}.pdf`).promise
+    .then(doc=>{st.doc=doc;document.getElementById('sTotal').textContent=doc.numPages;renderSlide(L);})
+    .catch(()=>showPicker(L,stage));
+}
+function showPicker(L,stage){
+  stage.innerHTML=`<div class="slide-load"><div style="font-size:36px">&#x1F4C2;</div><p style="max-width:320px">On your deployed site, slides load automatically from the <code>slides/</code> folder.<br><br>For local preview, load the PDF here:</p><label class="sb-btn gold" style="cursor:pointer">Load Lecture ${L.num} slides &nbsp;<input type="file" accept=".pdf" id="slideFile" style="display:none"></label></div>`;
+  document.getElementById('slideFile').onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
+    stage.innerHTML='<div class="slide-load"><div class="spinner"></div><div>Opening&hellip;</div></div>';
+    const buf=await f.arrayBuffer();
+    pdfjsLib.getDocument({data:buf}).promise.then(doc=>{
+      slideState[L.key].doc=doc;
+      document.getElementById('sTotal').textContent=doc.numPages;
+      wireSlideControls(L);renderSlide(L);
+    });
+  };
+}
+function wireSlideControls(L){
+  const st=slideState[L.key];if(!st)return;
+  const prev=document.getElementById('sPrev'),next=document.getElementById('sNext');
+  if(prev)prev.onclick=()=>{if(st.page>1){st.page--;renderSlide(L);}};
+  if(next)next.onclick=()=>{if(st.doc&&st.page<st.doc.numPages){st.page++;renderSlide(L);}};
+  const zi=document.getElementById('sZoomIn'),zo=document.getElementById('sZoomOut');
+  if(zi)zi.onclick=()=>{st.scale=Math.min(2.6,st.scale+0.2);renderSlide(L);};
+  if(zo)zo.onclick=()=>{st.scale=Math.max(0.7,st.scale-0.2);renderSlide(L);};
+  const pi=document.getElementById('sPage');
+  if(pi)pi.onchange=e=>{const n=parseInt(e.target.value,10);if(st.doc&&n>=1&&n<=st.doc.numPages){st.page=n;renderSlide(L);}else e.target.value=st.page;};
+  const ex=document.getElementById('sExplain');if(ex)ex.onclick=()=>explainSlide(L);
+}
+function renderSlide(L){
+  const st=slideState[L.key],stage=document.getElementById('slideStage');
+  if(!st||!st.doc||!stage)return;
+  const pi=document.getElementById('sPage');if(pi)pi.value=st.page;
+  const prev=document.getElementById('sPrev'),next=document.getElementById('sNext');
+  if(prev)prev.disabled=st.page<=1;if(next)next.disabled=st.page>=st.doc.numPages;
+  st.doc.getPage(st.page).then(page=>{
+    const dpr=Math.min(window.devicePixelRatio||1,2),vp=page.getViewport({scale:st.scale*dpr});
+    const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.width=(vp.width/dpr)+'px';
+    page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise.then(()=>{stage.innerHTML='';stage.appendChild(c);});
+  });
+}
+async function explainSlide(L){
+  const st=slideState[L.key];if(!st||!st.doc)return;
+  const pn=st.page;let txt='';
+  try{const page=await st.doc.getPage(pn);const tc=await page.getTextContent();txt=tc.items.map(i=>i.str).join(' ').replace(/\s+/g,' ').trim();}catch(e){}
+  const body=txt&&txt.length>12?`Explain slide ${pn} of Lecture ${L.num} in clear detail. The slide text reads:\n\n"${txt.slice(0,1100)}"\n\nUnpack what it means, define the notation, and give the intuition.`:`Explain slide ${pn} of Lecture ${L.num} ("${L.title}") in detail — it is mostly a diagram, so describe the concept it teaches at that point in the lecture.`;
+  goAsk(body,`Explain slide ${pn} of this deck`);
+}
+
+/* tutor */
+function tutorHTML(L){
+  return `<div class="tutor-wrap">
+    <div class="tutor-top"><div class="tt-orb">&#x273B;</div><div class="tt-meta"><b>STAT 341 AI Tutor</b><span>Live &middot; grounded in your lectures &amp; syllabus</span></div><div class="tt-live">Online</div></div>
+    <div class="modebar" id="modebar"><span class="ml">I am&hellip;</span>${MODES.map(m=>`<button class="mode${m.id===mode?' active':''}" data-mode="${m.id}">${m.label}</button>`).join('')}</div>
+    <div class="chat" id="chat"></div>
+    <div class="suggest" id="suggest"></div>
+    <div class="composer"><textarea id="chatInput" rows="1" placeholder="Ask anything about STAT 341 &mdash; a concept, formula, derivation, worked example&hellip;"></textarea><button class="send" id="chatSend" title="Send">&#x2191;</button></div>
+    <div class="tutor-foot">Grounded in all three lectures &amp; your syllabus. Always verify final exam answers against the textbook and Dr. Gomaa's notes.</div>
+  </div>`;
+}
+function mountTutor(L){
+  if(!chats[L.id])chats[L.id]=[];
+  const chat=document.getElementById('chat');chat.innerHTML='';
+  if(chats[L.id].length===0){addBubble('bot',`Hello \u2014 I\u2019m your **STAT 341 tutor**. You\u2019re on **Lecture ${L.num}**, but you can ask me about **anything in the course** \u2014 any concept, formula, derivation, or worked example.\n\nPick a learning mode above, try a question below, or just type.`);}
+  else{chats[L.id].forEach(m=>addBubble(m.role==='user'?'user':'bot',m.content));}
+  renderSuggest(L);
+  document.getElementById('modebar').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.getElementById('modebar').querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));});
+  const ta=document.getElementById('chatInput'),send=document.getElementById('chatSend');
+  ta.oninput=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,130)+'px';};
+  ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();fireSend();}};
+  send.onclick=fireSend;scrollChat();
+}
+function renderSuggest(L){const s=document.getElementById('suggest');if(!s)return;if(chats[L.id].length>0){s.innerHTML='';return;}s.innerHTML=L.suggest.map(q=>`<button class="chip"><span class="chi">&rarr;</span>${q}</button>`).join('');s.querySelectorAll('.chip').forEach((c,i)=>c.onclick=()=>sendMessage(L.suggest[i]));}
+function fireSend(){const ta=document.getElementById('chatInput'),v=ta.value.trim();if(!v||busy)return;ta.value='';ta.style.height='auto';sendMessage(v);}
+function goAsk(text,display){switchTab('tutor');setTimeout(()=>sendMessage(text,display),140);}
+function addBubble(who,text,thinking){
+  const chat=document.getElementById('chat');if(!chat)return null;
+  const m=document.createElement('div');m.className='msg '+(who==='user'?'user':'bot');
+  m.innerHTML=`<div class="av">${who==='user'?'You':'&#x273B;'}</div><div class="bubble"></div>`;
+  const bub=m.querySelector('.bubble');
+  if(thinking)bub.innerHTML='<div class="thinking"><span></span><span></span><span></span></div>';
+  else{bub.innerHTML=renderRich(text);typeset(bub);}
+  chat.appendChild(m);scrollChat();return bub;
+}
+function scrollChat(){const c=document.getElementById('chat');if(c)c.scrollTop=c.scrollHeight;}
+
+async function sendMessage(text,displayAs){
+  if(busy)return;const L=current;if(!chats[L.id])chats[L.id]=[];
+  busy=true;const sb=document.getElementById('chatSend');if(sb)sb.disabled=true;
+  const sg=document.getElementById('suggest');if(sg)sg.innerHTML='';
+  addBubble('user',displayAs||text);chats[L.id].push({role:'user',content:text});
+  const think=addBubble('bot','',true);
+  try{
+    const reply=await callTutor(L);
+    chats[L.id].push({role:'assistant',content:reply});
+    think.innerHTML=renderRich(reply);typeset(think);
+  }catch(err){
+    think.innerHTML=renderRich(`**Could not reach the AI tutor.** Two possible fixes:\n\n1. If you are viewing this **inside Claude** \u2014 try again; the service may be briefly busy.\n2. If this is your **deployed Netlify site** \u2014 add the \`netlify/functions/tutor.js\` file, set \`ANTHROPIC_API_KEY\` in your Netlify environment variables, and redeploy (see SETUP.md).\n\n*(${(err&&err.message)||'network error'})*`);
+  }finally{busy=false;if(sb)sb.disabled=false;scrollChat();}
+}
+
+function buildSystemPrompt(L){
+  const m=MODES.find(x=>x.id===mode)||MODES[0];
+  return `You are the AI Tutor for STAT 341 — Actuarial Statistics I at Qatar University, taught by Dr. Abdel-Salam Gomaa using "Loss Models: From Data to Decisions" (Klugman, Panjer & Willmot, 5th ed.). The course is aligned to the SOA Exam FAM and ASTAM syllabi. Assessment: Midterm 30%, Quizzes 15%, Project 15%, Participation 5%, Final 35%.
+
+The student is currently viewing Lecture ${L.num}: "${L.title}", but answer ANY question they ask about the course or actuarial statistics — thoroughly and in depth. Do not refuse course-relevant questions or say a topic is "outside this lecture". Use the full course knowledge below. If a question is truly outside actuarial statistics, answer briefly and steer back to the course.
+
+FULL COURSE KNOWLEDGE BASE:
+${KB_ALL}
+
+TEACHING STYLE: ${m.p}
+
+FORMAT:
+- ALL mathematics in LaTeX: \\( ... \\) inline, \\[ ... \\] displayed.
+- Use the course's own notation: F(x), S(x), f(x), p(x), \\(\\mu_k'\\), \\(\\sigma^2\\), \\(e_X(d)\\), \\(\\pi_p\\), \\(\\mathrm{VaR}_p\\), \\(M_X(z)\\), \\(P_X(z)\\), etc.
+- Bold key terms, number derivation steps, give intuition then formalism then a concrete example.
+- Be thorough and detailed — give complete, useful answers. If very long, complete the core and offer to go deeper.
+- Be warm, encouraging and precise.`;
+}
+
+async function callTutor(L){
+  const messages=chats[L.id].map(m=>({role:m.role,content:m.content}));
+  const body={model:'claude-sonnet-4-20250514',max_tokens:1000,system:buildSystemPrompt(L),messages};
+  const endpoints=['https://api.anthropic.com/v1/messages','/.netlify/functions/tutor'];
+  let lastErr;
+  for(const url of endpoints){
+    try{
+      const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(!res.ok){lastErr=new Error('HTTP '+res.status);continue;}
+      const data=await res.json();
+      let txt=(data.content||[]).map(b=>b&&b.type==='text'?b.text:'').filter(Boolean).join('\n').trim();
+      if(!txt){lastErr=new Error('empty response');continue;}
+      if(data.stop_reason==='max_tokens')txt+='\n\n*(\u2026 ask me to continue for more)*';
+      return txt;
+    }catch(e){lastErr=e;}
+  }
+  throw lastErr||new Error('all endpoints failed');
+}
+
+/* markdown (math-safe) */
+function renderRich(src){
+  const math=[];
+  let t=src.replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$\$[\s\S]*?\$\$/g,m=>{math.push(m);return '\u0001'+(math.length-1)+'\u0001';});
+  t=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  t=t.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>');
+  const lines=t.split('\n');let html='',list=null;
+  const close=()=>{if(list){html+='</'+list+'>';list=null;}};
+  for(const raw of lines){
+    const line=raw.trim();if(!line){close();continue;}
+    const h=line.match(/^#{2,4}\s+(.*)/),ol=line.match(/^(\d+)[.)]\s+(.*)/),ul=line.match(/^[-*]\s+(.*)/);
+    if(h){close();html+='<h4>'+h[1]+'</h4>';}
+    else if(ol){if(list!=='ol'){close();html+='<ol>';list='ol';}html+='<li>'+ol[2]+'</li>';}
+    else if(ul){if(list!=='ul'){close();html+='<ul>';list='ul';}html+='<li>'+ul[1]+'</li>';}
+    else{close();html+='<p>'+line+'</p>';}
+  }
+  close();
+  return html.replace(/\u0001(\d+)\u0001/g,(_,i)=>math[+i]);
+}
+function typeset(node){if(window.MathJax&&MathJax.typesetPromise&&node)MathJax.typesetPromise([node]).catch(()=>{});}
+
+renderContent();
+</script>
+</body>
+</html>

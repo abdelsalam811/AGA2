@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STAT 341 — Actuarial Statistics I · Qatar University</title>
+<meta name="description" content="STAT 341 Actuarial Statistics I at Qatar University, taught by Dr. Abdel-Salam Gomaa. Course website with AI tutor, lecture slides, mind maps, and flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#13141a;--ink-2:#191b22;--panel:#1d1f28;--panel-2:#23262f;--raise:#2a2d38;--paper:#f1ebdd;--paper-dim:#c7c2b4;--muted:#8c8a82;--gold:#cca35c;--gold-soft:#e3c98e;--maroon:#a6324f;--maroon-deep:#7d2238;--line:rgba(241,235,221,0.10);--line-2:rgba(241,235,221,0.18);--ok:#7fae7a;--serif:'Spectral',Georgia,serif;--display:'Fraunces',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--serif);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 520px at 88% -8%,rgba(204,163,92,0.10),transparent 60%),radial-gradient(760px 480px at -6% 102%,rgba(166,50,79,0.12),transparent 62%)}
+a{color:inherit;text-decoration:none}::selection{background:rgba(204,163,92,0.30)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#34373f;border-radius:6px;border:2px solid var(--ink)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:22px;padding:13px 40px;background:rgba(19,20,26,0.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand .glyph{width:40px;height:40px;border-radius:10px;flex:none;display:grid;place-items:center;background:linear-gradient(150deg,var(--maroon),var(--maroon-deep));border:1px solid rgba(227,201,142,0.35);font-family:var(--display);font-weight:600;font-size:18px;color:var(--gold-soft)}
+.brand .b-txt{display:flex;flex-direction:column;line-height:1.1}
+.brand .b-txt b{font-family:var(--display);font-weight:600;font-size:16px}
+.brand .b-txt span{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav a{color:var(--paper-dim);font-size:13.5px;padding:7px 12px;border-radius:8px;transition:.18s}
+.nav a:hover,.nav a.cur{color:var(--paper);background:var(--panel-2)}
+.nav a.lab{color:var(--ink);background:var(--gold);font-weight:500;border-radius:9px}
+.nav a.lab:hover{background:var(--gold-soft)}
+.page{position:relative;z-index:1}
+.container{max-width:1180px;margin:0 auto;padding:0 40px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.sec-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 16px;display:flex;align-items:center;gap:14px}
+.sec-h::after{content:"";height:1px;flex:1;background:var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;font-family:var(--serif);font-size:15px;cursor:pointer;border:none;transition:.18s;text-decoration:none}
+.btn-gold{background:var(--gold);color:var(--ink);font-weight:500}.btn-gold:hover{background:var(--gold-soft)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line-2);color:var(--paper-dim)}.btn-ghost:hover{border-color:var(--gold);color:var(--paper)}
+.chip{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:20px;display:inline-block}
+.chip-ok{background:rgba(127,174,122,0.18);color:var(--ok);border:1px solid rgba(127,174,122,0.3)}
+.chip-soon{background:rgba(204,163,92,0.14);color:var(--gold);border:1px solid rgba(204,163,92,0.3)}
+.chip-dim{background:var(--raise);color:var(--muted);border:1px solid var(--line)}
+.foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:40px;background:var(--ink-2);font-size:13px;color:var(--muted)}
+.foot .fb{font-family:var(--display);font-size:16px;color:var(--paper);font-weight:600;margin-bottom:5px}
+.fl{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.fl a{color:var(--paper-dim)}.fl a:hover{color:var(--gold)}
+@media(max-width:760px){.topbar{padding:12px 18px}.container{padding:0 18px}.nav a:not(.lab){display:none}}
+</style>
+<style>
+.hero{padding:100px 0 80px;text-align:center}
+.hero .kicker{margin-bottom:18px}
+.hero h1{font-family:var(--display);font-size:clamp(38px,6vw,72px);font-weight:700;line-height:1.04;letter-spacing:-.03em;margin-bottom:20px;background:linear-gradient(160deg,var(--paper) 0%,var(--gold-soft) 60%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .sub{font-size:clamp(16px,2.2vw,20px);color:var(--paper-dim);max-width:62ch;margin:0 auto 36px;line-height:1.6}
+.hero-btns{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+.hero-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:60px;padding:30px;background:linear-gradient(135deg,rgba(166,50,79,0.18),rgba(204,163,92,0.10));border:1px solid var(--line-2);border-radius:20px}
+.stat{text-align:center}
+.stat b{font-family:var(--display);font-size:28px;color:var(--gold-soft);font-weight:700;display:block}
+.stat span{font-size:13px;color:var(--muted);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.about{padding:80px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.about-text h2{font-family:var(--display);font-size:clamp(26px,3vw,38px);font-weight:600;margin-bottom:16px;line-height:1.12;letter-spacing:-.02em}
+.about-text p{color:var(--paper-dim);line-height:1.75;margin-bottom:14px;font-size:16px}
+.about-text p strong{color:var(--paper)}
+.obj-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.obj-list li{display:flex;gap:12px;font-size:14.5px;color:var(--paper-dim);padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.obj-list li .n{font-family:var(--display);color:var(--gold);font-weight:700;font-size:15px;flex:none}
+.prof-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;position:sticky;top:90px}
+.prof-card .av{width:72px;height:72px;border-radius:16px;background:linear-gradient(150deg,var(--maroon),var(--maroon-deep));display:grid;place-items:center;font-family:var(--display);font-size:28px;font-weight:700;color:var(--gold-soft);margin-bottom:16px}
+.prof-card h3{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:4px}
+.prof-card .role{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.4}
+.info-row{display:flex;gap:10px;font-size:13px;color:var(--paper-dim);margin-bottom:8px;align-items:flex-start}
+.info-row .il{color:var(--gold);flex:none;width:16px}
+.grade-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:16px}
+.grade-item{background:var(--ink-2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;text-align:center}
+.grade-item .gv{font-family:var(--display);font-size:20px;color:var(--gold-soft);font-weight:700}
+.grade-item .gn{font-size:11px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.features{padding:60px 0 90px}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;transition:.2s}
+.fcard:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.fcard .fi{font-size:28px;margin-bottom:14px}
+.fcard h3{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:7px}
+.fcard p{font-size:14px;color:var(--paper-dim);line-height:1.65}
+.cta-band{background:linear-gradient(135deg,rgba(166,50,79,0.22),rgba(204,163,92,0.14));border:1px solid var(--line-2);border-radius:20px;padding:52px 48px;margin:0 0 90px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.cta-band .ct{flex:1;min-width:220px}
+.cta-band h2{font-family:var(--display);font-size:clamp(22px,3vw,32px);font-weight:600;margin-bottom:10px}
+.cta-band p{color:var(--paper-dim);font-size:15px;line-height:1.6}
+@media(max-width:840px){.about-grid{grid-template-columns:1fr}.prof-card{position:static}.cta-band{padding:32px 24px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="/"><div class="glyph">&#x3A3;</div><div class="b-txt"><b>STAT 341</b><span>Actuarial Statistics I</span></div></a>
+  <nav class="nav" id="nav">
+    <a href="/">Home</a>
+    <a href="/chapters">Chapters</a>
+    <a href="/schedule">Schedule</a>
+    <a href="/resources">Resources</a>
+    <a href="/study" class="lab">Study Lab</a>
+  </nav>
+</div>
+<div class="page">
+<section class="hero container">
+  <div class="kicker">Qatar University &nbsp;&middot;&nbsp; Department of Mathematics &amp; Statistics &nbsp;&middot;&nbsp; Fall 2026</div>
+  <h1>Actuarial Statistics I</h1>
+  <p class="sub">STAT 341 &mdash; From probability models and random variables to actuarial risk decisions. Aligned to the Society of Actuaries Exam FAM &amp; ASTAM syllabi.</p>
+  <div class="hero-btns">
+    <a class="btn btn-gold" href="/study">&#x273B; Enter the Study Lab</a>
+    <a class="btn btn-ghost" href="/chapters">View all chapters &rarr;</a>
+  </div>
+  <div class="hero-strip">
+    <div class="stat"><b>3</b><span>Credit Hours</span></div>
+    <div class="stat"><b>3&times;</b><span>Per week</span></div>
+    <div class="stat"><b>8</b><span>Topics</span></div>
+    <div class="stat"><b>SOA</b><span>FAM &amp; ASTAM</span></div>
+    <div class="stat"><b>AI</b><span>Live tutor</span></div>
+    <div class="stat"><b>Aug 16</b><span>Semester start</span></div>
+  </div>
+</section>
+
+<section class="about">
+<div class="container">
+<div class="about-grid">
+<div class="about-text">
+  <div class="kicker">About this course</div>
+  <h2>Turning uncertainty into measurable risk</h2>
+  <p>Actuarial statistics is not only about formulas. It is a practical discipline for understanding <strong>risk, uncertainty, insurance and financial decision-making</strong>. This course builds the mathematical and statistical foundations required to model insurance and financial risks from first principles.</p>
+  <p>Students progress from the basics of random variables and probability distributions through coverage modifications, aggregate loss models and ruin theory &mdash; developing the skills to sit the SOA <strong>Exam FAM</strong> and <strong>ASTAM</strong>.</p>
+  <div class="sec-h" style="margin-top:28px">Course objectives</div>
+  <ul class="obj-list">
+    <li><span class="n">01</span>Equip students with a solid theoretical foundation in actuarial statistics.</li>
+    <li><span class="n">02</span>Foster analytical thinking through hands-on aggregate claims analysis.</li>
+    <li><span class="n">03</span>Enhance computational skills using R, SPSS and SAS.</li>
+    <li><span class="n">04</span>Promote critical comparison of different computing methods.</li>
+    <li><span class="n">05</span>Facilitate real-world application through case studies and project work.</li>
+  </ul>
+</div>
+<div>
+  <div class="prof-card">
+    <div class="av">AG</div>
+    <h3>Dr. Abdel-Salam Gomaa</h3>
+    <div class="role">Associate Professor of Statistics<br>College of Arts and Sciences &middot; Qatar University<br>Chartered Statistician (RSS) &middot; Certified Professional Statistician (ASA)</div>
+    <div class="info-row"><span class="il">&#x1F4CD;</span><span>Office: BCR-B211</span></div>
+    <div class="info-row"><span class="il">&#x23F0;</span><span>Office hours: Thursday 1:00&ndash;2:00 pm (or by appointment)</span></div>
+    <div class="info-row"><span class="il">&#x2709;</span><span>abdo@qu.edu.qa</span></div>
+    <div class="info-row"><span class="il">&#x260E;</span><span>4403-6456</span></div>
+    <div class="info-row"><span class="il">&#x1F4C5;</span><span>Sun &middot; Tue &middot; Thu &mdash; 2:00&ndash;2:50 pm &middot; BCR-I212</span></div>
+    <div class="sec-h" style="margin-top:20px;font-size:9.5px">Assessment weights</div>
+    <div class="grade-grid">
+      <div class="grade-item"><div class="gv">35%</div><div class="gn">Final Exam</div></div>
+      <div class="grade-item"><div class="gv">30%</div><div class="gn">Midterm</div></div>
+      <div class="grade-item"><div class="gv">15%</div><div class="gn">Quizzes</div></div>
+      <div class="grade-item"><div class="gv">15%</div><div class="gn">Project</div></div>
+      <div class="grade-item" style="grid-column:span 2"><div class="gv">5%</div><div class="gn">Participation</div></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="features">
+<div class="container">
+  <div class="sec-h">What&rsquo;s inside the Study Lab</div>
+  <div class="features-grid">
+    <div class="fcard"><div class="fi">&#x25C8;</div><h3>Detailed Lessons</h3><p>Every lecture broken into numbered teaching sections with explanatory prose, worked examples, and &ldquo;watch out&rdquo; boxes for common mistakes.</p></div>
+    <div class="fcard"><div class="fi">&#x273B;</div><h3>Live AI Tutor</h3><p>Ask any question about the course &mdash; a concept, formula, derivation or worked example. Grounded in your lectures and syllabus. Four learning modes.</p></div>
+    <div class="fcard"><div class="fi">&#x2756;</div><h3>Mind Maps</h3><p>Interactive radial diagrams connecting every concept in each lecture. Click any node to send it straight to the AI tutor for a full explanation.</p></div>
+    <div class="fcard"><div class="fi">&#x25A4;</div><h3>Flashcards</h3><p>Active-recall decks for every lecture. Flip, shuffle, rate yourself, and review only the cards you found hard. Ask the tutor about any card.</p></div>
+    <div class="fcard"><div class="fi">&#x2211;</div><h3>Formula Sheets</h3><p>Every formula from each lecture, clearly labelled and rendered in LaTeX &mdash; ready for exam revision.</p></div>
+    <div class="fcard"><div class="fi">&#x25A6;</div><h3>Lecture Slides</h3><p>Your actual lecture decks, built into the site. Navigate page by page, zoom in, and hit &ldquo;Explain this slide&rdquo; to send it to the tutor.</p></div>
+  </div>
+
+  <div class="cta-band" style="margin-top:40px">
+    <div class="ct">
+      <h2>Ready to study smarter?</h2>
+      <p>Open the Study Lab to access all lectures, the live AI tutor, mind maps, flashcards, and your slides in one place &mdash; on any device.</p>
+    </div>
+    <a class="btn btn-gold" href="/study" style="font-size:16px;padding:14px 28px">&#x273B; Open the Study Lab &rarr;</a>
+  </div>
+</div>
+</section>
+</div>
+<footer class="foot">
+  <div>
+    <div class="fb"><b>STAT 341 — Actuarial Statistics I</b></div>
+    <div>Dr. Abdel-Salam Gomaa &middot; Department of Mathematics &amp; Statistics &middot; Qatar University</div>
+    <div style="margin-top:4px">Sun &middot; Tue &middot; Thu &nbsp;2:00&ndash;2:50 pm &nbsp;&middot;&nbsp; BCR-I212 &nbsp;&middot;&nbsp; Fall 2026</div>
+  </div>
+  <div class="fl">
+    <a href="/">Home</a><a href="/chapters">Chapters</a><a href="/schedule">Schedule</a>
+    <a href="/resources">Resources</a><a href="/study">Study Lab</a>
+    <a href="https://www.qu.edu.qa" target="_blank">Qatar University &#x2197;</a>
+    <a href="https://elearning.qu.edu.qa" target="_blank">Blackboard &#x2197;</a>
+  </div>
+  <div style="margin-top:14px;font-size:12px">&copy; 2026 Qatar University. All rights reserved.</div>
+</footer>
+<script>document.querySelectorAll('.nav a').forEach(a=>{if(a.pathname===location.pathname)a.classList.add('cur');});</script>
+</body></html>

@@ -1,0 +1,28 @@
+# STAT 341 — Netlify configuration
+
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+
+# Pretty URLs — serve each .html file without the extension
+[[redirects]]
+  from = "/study"
+  to = "/study.html"
+  status = 200
+
+[[redirects]]
+  from = "/chapters"
+  to = "/chapters.html"
+  status = 200
+
+[[redirects]]
+  from = "/schedule"
+  to = "/schedule.html"
+  status = 200
+
+[[redirects]]
+  from = "/resources"
+  to = "/resources.html"
+  status = 200
